@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6dd5fa, #2980b9);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+        }
+        h2 {
+            color: #2980b9;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+        button {
+            background-color: #2980b9;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #1a5d80;
+        }
+        #result {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .positive {
+            color: green;
+        }
+        .negative {
+            color: red;
+        }
+        .neutral {
+            color: gray;
+        }
+        .emoji {
+            font-size: 30px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>AI Sentiment Analyzer</h2>
+        <input type="text" id="userInput" placeholder="Type something..." />
+        <br>
+        <button onclick="analyze()">Analyze</button>
+        <p id="result"></p>
+        <div id="emoji" class="emoji"></div>
+    </div>
+
+    <script>
+        async function analyze() {
+            const text = document.getElementById("userInput").value;
+            const resultEl = document.getElementById("result");
+            const emojiEl = document.getElementById("emoji");
+
+            if (!text.trim()) {
+                resultEl.innerText = "Please enter some text!";
+                emojiEl.innerText = "";
+                return;
+            }
+
+            const res = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            });
+
+            const data = await res.json();
+
+            let emoji = "";
+            if (data.sentiment === "positive") emoji = "😊";
+            else if (data.sentiment === "negative") emoji = "😡";
+            else emoji = "😐";
+
+            resultEl.innerText = `Sentiment: ${data.sentiment} (${(data.score * 100).toFixed(1)}% confidence)`;
+            resultEl.className = data.sentiment;
+            emojiEl.innerText = emoji;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+backend/venv/
+.env
+
+# Hugging Face cache
+~/.cache/
+backend/.cache/
+
+# Node.js dependencies
+node_modules/
+
+# Logs and temp files
+*.log
